@@ -1,0 +1,70 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+class ExchangeRate {
+
+    private Map<String, Double> rates = new HashMap<>();
+
+    public ExchangeRate() {
+        rates.put("INR", 1.0);
+        rates.put("USD", 0.012);
+        rates.put("EUR", 0.011);
+        rates.put("GBP", 0.0095);
+        rates.put("JPY", 1.74);
+    }
+
+    public double convert(String from, String to, double amount) {
+
+        if (!rates.containsKey(from) || !rates.containsKey(to)) {
+            return -1;
+        }
+
+        double inINR = amount / rates.get(from);
+        return inINR * rates.get(to);
+    }
+
+    public void showCurrencies() {
+        System.out.println("\nAvailable Currencies:");
+        for (String currency : rates.keySet()) {
+            System.out.println("- " + currency);
+        }
+    }
+}
+
+public class CurrencyConverter {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ExchangeRate converter = new ExchangeRate();
+
+        System.out.println("=================================");
+        System.out.println("     CURRENCY CONVERTER");
+        System.out.println("=================================");
+
+        converter.showCurrencies();
+
+        System.out.print("\nEnter Base Currency: ");
+        String from = sc.next().toUpperCase();
+
+        System.out.print("Enter Target Currency: ");
+        String to = sc.next().toUpperCase();
+
+        System.out.print("Enter Amount: ");
+        double amount = sc.nextDouble();
+
+        double result = converter.convert(from, to, amount);
+
+        if (result == -1) {
+            System.out.println("Invalid Currency Code!");
+        } else {
+            System.out.printf("\n%.2f %s = %.2f %s\n",
+                    amount, from, result, to);
+        }
+
+        System.out.println("\nThank You for using Currency Converter!");
+
+        sc.close();
+    }
+}
